@@ -5,8 +5,8 @@ upscale before zoompan, no shake, vignette) -> intro (never change/edit)
 -> main -> AI SUMMARY card (his raw Streamlabs summary audio over card)
 -> THIS VIDEO IS BROUGHT TO YOU BY -> commercial (never change/edit)
 -> Thanks for watching / Like / Subscribe end (full, never change/edit).
-Main: avatar 300px fake-flip sway (real horizontal flip illusion plus
-sway, rebuilt every build, reused once completed), like check streamer
+Main: avatar 300px half flip sway (width compresses halfway to 55% and back,
+never full flip, never mirror, never dancing, rebuilt every build), like check streamer
 live chat style, smaller, narrow right column, 100% transparent
 background, bots only never automated, each bot color coordinated
 (badge and name in that bot color, message white, never all white),
@@ -72,7 +72,7 @@ def segment(src, out, vf, af, ss=None, t=None, extra_inputs=None, fc=None):
     for e in (extra_inputs or []): cmd += e
     if fc: cmd += ["-filter_complex", fc, "-map","[v]","-map","[a]"]
     else: cmd += ["-vf", vf, "-af", af]
-    cmd += ["-c:v","libx264","-preset","veryfast","-crf","20","-c:a","aac",
+    cmd += ["-c:v","libx264","-preset","superfast","-crf","21","-c:a","aac",
             "-b:a","160k","-ar","48000","-ac","2", out]
     run(cmd)
     if os.path.basename(out) in ("02-intro.mp4","05-brought.mp4","06-commercial.mp4","07-end.mp4"):
@@ -109,10 +109,12 @@ def save_cache_github(files, repo="MuseAiBot/MuseAi-Video-Cache-Workflow"):
 
 def esc(s): return s.replace("\\","\\\\").replace(":","\\:").replace("'","\\'").replace("%","\\%")
 
-# ---------- avatar fake-flip sway ----------
+# ---------- avatar gentle sway ----------
 def make_avatar_loop(cutout, out, seconds=4, fps=30, height=300):
-    """Real fake-flip: width compresses, mirrors, expands, plus sway/bob/tilt.
-    Canvas 400x340, avatar 300px tall. Alpha qtrle mov, loopable."""
+    """Half flip sway: width compresses halfway (100% to 55%) and back
+    over a 4s cycle, +-6px side sway, +-3px bob, +-1.2deg tilt.
+    Never full flip, never mirror, never dancing. Canvas 400x340,
+    avatar 300px tall. Alpha qtrle mov, loopable."""
     from PIL import Image
     av = Image.open(cutout).convert("RGBA")
     av = av.crop(av.getchannel("A").getbbox())
@@ -121,66 +123,111 @@ def make_avatar_loop(cutout, out, seconds=4, fps=30, height=300):
     frames = []
     for i in range(seconds * fps):
         t = i / fps
-        phase = 2 * math.pi * t / 2.0            # one flip cycle every 2s
-        sx = math.cos(phase)                      # 1 -> 0 -> -1 -> 0 -> 1
-        fw = max(24, round(w * max(0.16, abs(sx))))
-        img = av.resize((fw, height), Image.LANCZOS)
-        if sx < 0: img = img.transpose(Image.FLIP_LEFT_RIGHT)
-        img = img.rotate(3.0 * math.sin(phase), resample=Image.BICUBIC, expand=True)
+        phase = 2 * math.pi * t / 4.0
+        scale_x = 0.775 + 0.225 * math.cos(phase)  # 1.00 -> 0.55 -> 1.00 half flip
+        img = av.resize((max(24, round(w * scale_x)), height), Image.LANCZOS)
+        img = img.rotate(1.2 * math.sin(phase), resample=Image.BICUBIC, expand=True)
         canvas = Image.new("RGBA", (W, H), (0,0,0,0))
-        x = (W - img.width)//2 + round(14 * math.sin(phase))
-        y = (H - img.height)//2 + round(6 * math.sin(2*phase))
+        x = (W - img.width)//2 + round(6 * math.sin(phase))
+        y = (H - img.height)//2 + round(3 * math.sin(2*phase))
         canvas.alpha_composite(img, (x, y))
         frames.append(canvas.tobytes())
     run(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgba",
          "-s", f"{W}x{H}", "-r", str(fps), "-i","-",
          "-c:v","qtrle","-pix_fmt","argb", out], inp=b"".join(frames))
-    print("AVATAR FAKE-FLIP SWAY", out, os.path.getsize(out), "canvas", W, H, "height", height)
+    print("AVATAR HALF FLIP SWAY no full flip no dance", out, os.path.getsize(out), "canvas", W, H, "height", height)
     return out
 
-# ---------- like check: streamer live chat, smaller, color coordinated ----------
-# (badge, name, bot color, message, at second in main) thoughts from transcript
-LIKE = [
-    ("BOT","MuseBot_1",(255,140,0),  "demon cut in half??", 2),
-    ("MOD","MuseBot_2",(255,80,90),  "perfect form = Cell", 4.5),
-    ("BOT","MuseBot_3",(255,140,0),  "halted, not killed", 7),
-    ("BOT","MuseBot_4",(255,170,60), "black clover s2 ep10", 9.5),
-    ("MOD","MuseBot_5",(170,130,255),"that form was serious", 12),
-    ("BOT","MuseBot_6",(255,80,90),  "perfect form halted", 14.5),
-    ("BOT","MuseBot_7",(255,140,0),  "demon was serious", 17),
-    ("MOD","MuseBot_8",(0,200,255),  "ep10 hits different", 19.5),
+# ---------- like check: streamer live chat, scrolling, color coordinated ----------
+# Thoughts from build transcript (Black Clover S2 Ep10 demon / perfect form /
+# Cell / white hair / alien look / serious situation), never random.
+THOUGHTS = [
+ "demon cut in half??","asta wanted head lol","big demon thing gone",
+ "wait someone appeared","halted not killed","perfect form stopped",
+ "thats the Cell thing","dbz perfect form fr","demon not spooky tho",
+ "just super powerful","white hair = scary?","every anime does that",
+ "alien look is boring","over that look tbh","how they resolve this",
+ "situation looks serious","perfect form halted","cut in half was crazy",
+ "new guy appeared fast","transform stopped in time","Cell arc energy",
+ "not scary just strong","white skin white hair again","terrifying? nah",
+ "boring alien look","cant wait resolution","episode serious now",
+ "demon power is real","halted form matters","asta did that",
+ "someone else showed up","perfect form denied","dbz thing again",
+ "spooky? not really","powerful not scary","artist shortcut lol",
+ "over it personally","resolve issue how","serious situation fr",
+ "black clover s2 ep10","ep10 hits different","demon halted",
+ "form never completed","that cut was serious","new appearance tho",
+ "Cell comparison fits","white hair trope","alien look again",
 ]
+BOTS = [("BOT","MuseBot_1",(255,140,0)),("MOD","MuseBot_2",(255,80,90)),
+        ("BOT","MuseBot_3",(170,130,255)),("BOT","MuseBot_4",(0,200,255)),
+        ("MOD","MuseBot_5",(0,230,160)),("BOT","MuseBot_6",(255,210,60)),
+        ("BOT","MuseBot_7",(255,110,200)),("MOD","MuseBot_8",(120,220,120))]
 
-def make_like_check(work):
-    """Transparent PNG per cumulative state. Narrow 360px column, small
-    21px colored name with matching badge, 19px white message under it,
-    header like a streamer live chat. No background box."""
+def like_schedule(main_len):
+    """1 new message every 1-3 seconds at all times, from main start."""
+    times=[]; t=0.5; gaps=[2.0,1.8,2.4,2.0,2.6,1.6,2.2,2.0]
+    i=0
+    while t < main_len-0.3:
+        times.append(round(t,2)); t += gaps[i % len(gaps)]; i+=1
+    return times
+
+def make_like_check_video(work, main_len, fps=15):
+    """Alpha overlay video: new message flies in at bottom every 1-3s,
+    older messages move up, top ones leave. Narrow 360px column,
+    colored badge+name per bot, white message, transparent, header."""
     from PIL import Image, ImageDraw, ImageFont
-    W, H = 360, 620
-    fb = ImageFont.truetype(FONTB, 20); fm = ImageFont.truetype(FONTR, 18)
-    fh = ImageFont.truetype(FONTB, 19); fs = ImageFont.truetype(FONTR, 14)
-    fbd = ImageFont.truetype(FONTB, 14)
-    paths = []
-    for n in range(1, len(LIKE)+1):
-        im = Image.new("RGBA", (W,H), (0,0,0,0)); d = ImageDraw.Draw(im)
-        def text(xy, s, font, fill):
-            d.text((xy[0]+2, xy[1]+2), s, font=font, fill=(0,0,0,220))
-            d.text(xy, s, font=font, fill=fill+(255,))
-        d.ellipse([2,6,16,20], fill=(255,40,40,255))
-        text((22,2), "LIVE CHAT", fh, (255,255,255))
-        text((22,26), "thoughts only, no fact-check", fs, (220,220,220))
-        y = 56
-        for badge, name, color, msg, _t in LIKE[:n]:
-            text((0,y+2), badge, fbd, (170,130,255) if badge=="BOT" else (0,230,160))
-            bw = d.textlength(badge, font=fbd) + 8
-            text((bw,y-1), name, fb, color)            # name in bot color
-            y += 24
-            for line in textwrap.wrap(msg, 30):          # message white
-                text((2,y), line, fm, (255,255,255)); y += 23
-            y += 9
-        p = os.path.join(work, f"like-{n}.png"); im.save(p); paths.append(p)
-    print("LIKE CHECK streamer small color coordinated", paths)
-    return paths
+    W,H = 360,620; BH = 58
+    fb=ImageFont.truetype(FONTB,20); fm=ImageFont.truetype(FONTR,18)
+    fh=ImageFont.truetype(FONTB,19); fs=ImageFont.truetype(FONTR,14)
+    fbd=ImageFont.truetype(FONTB,14)
+    times = like_schedule(main_len)
+    blocks=[]
+    for i,msg in enumerate(THOUGHTS):
+        badge,name,color = BOTS[i % len(BOTS)]
+        im=Image.new("RGBA",(W,BH),(0,0,0,0)); d=ImageDraw.Draw(im)
+        def text(xy,s2,font,fill):
+            d.text((xy[0]+2,xy[1]+2),s2,font=font,fill=(0,0,0,220))
+            d.text(xy,s2,font=font,fill=fill+(255,))
+        text((0,2),badge,fbd,(170,130,255) if badge=="BOT" else (0,230,160))
+        bw=d.textlength(badge,font=fbd)+8
+        text((bw,0),name,fb,color)
+        text((2,26),msg,fm,(255,255,255))
+        blocks.append(im)
+    header=Image.new("RGBA",(W,52),(0,0,0,0)); d=ImageDraw.Draw(header)
+    d.ellipse([2,6,16,20],fill=(255,40,40,255))
+    d.text((24,4),"LIVE CHAT",font=fh,fill=(0,0,0,220)); d.text((22,2),"LIVE CHAT",font=fh,fill=(255,255,255,255))
+    d.text((24,28),"thoughts only, no fact-check",font=fs,fill=(0,0,0,220))
+    d.text((22,26),"thoughts only, no fact-check",font=fs,fill=(220,220,220,255))
+    out=os.path.join(work,"like-check.mov")
+    proc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgba",
+        "-s",f"{W}x{H}","-r",str(fps),"-i","-","-c:v","qtrle","-pix_fmt","argb",out],
+        stdin=subprocess.PIPE)
+    total=int(main_len*fps)
+    for fi in range(total):
+        t=fi/fps
+        arrived=[i for i,at in enumerate(times) if at<=t]
+        frame=Image.new("RGBA",(W,H),(0,0,0,0))
+        if arrived:
+            n=len(arrived); last_t=times[arrived[-1]]
+            p=min(1.0,(t-last_t)/0.4)  # fly-in / move-up over 0.4s
+            ease=1-(1-p)*(1-p)
+            visible=arrived[-8:]
+            for slot,idx in enumerate(visible):
+                from_bottom=(len(visible)-1-slot)
+                y_target=H-10-BH-from_bottom*BH
+                y=round(y_target+(1-ease)*BH)
+                if y<48: continue
+                blk=blocks[idx % len(blocks)]
+                if idx==arrived[-1] and p<1:
+                    blk=blk.copy(); a=blk.getchannel("A").point(lambda v:int(v*p)); blk.putalpha(a)
+                frame.alpha_composite(blk,(0,y))
+        frame.alpha_composite(header,(0,0))
+        proc.stdin.write(frame.tobytes())
+    proc.stdin.close(); proc.wait()
+    if proc.returncode: sys.exit(proc.returncode)
+    print("LIKE CHECK scrolling",len(times),"messages every 1-3s",times[:5],"...",out,os.path.getsize(out))
+    return out, times
 
 # ---------- pop card ----------
 def make_pop_card(work, title="BLACK CLOVER S2 EP10", sub="perfect form halted", color=(255,170,0)):
@@ -258,7 +305,7 @@ def main():
                     else: shown.append(c["w"])
                 fmt = lambda t: f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
                 f.write(f"Dialogue: 0,{fmt(t0)},{fmt(max(t1,t0+0.12))},D,{' '.join(shown)}\n")
-    like_paths = make_like_check(x.work)
+    like_video, like_times = make_like_check_video(x.work, main_len)
     pop_path = make_pop_card(x.work)
     avatar_loop = make_avatar_loop(f"{C}/avatar-cutout.png", f"{C}/avatar-loop.mov")
     main_text = " ".join(w["w"] for w in words).lower()
@@ -266,10 +313,10 @@ def main():
               ("caught","gotcha-caught-low"),("shocking","crowd-gasp-shocking-low")]
               if trig in main_text]
     plan = {"hook_start":x.hook_start,"main":[x.main_start,x.main_end],"words":len(words),
-            "sounds_triggered":sounds,"memes":["meme-001.jpg@main+3","meme-002.jpg@main+11"],
-            "pop_card":"main+16 rounded translucent colored icon",
-            "like_check":"streamer live chat same size same place as reference, 360px column at x1542 y140, bot badge+name color coordinated, message white, transparent, bots only, transcript thoughts",
-            "avatar":"fake-flip sway 300px, flip cycle 2s, rebuilt every build"}
+            "sounds_triggered":sounds,"memes":["meme-001@3","meme-002@25","meme-001@48","meme-002@70"],
+            "pop_card":"main+16 and main+62 rounded translucent colored icon",
+            "like_check":f"streamer live chat same size same place, 360px x1542 y140, scrolling up, {len(like_times)} messages every 1-3s, bot badge+name color, message white, transparent, bots only, transcript thoughts",
+            "avatar":"half flip sway 300px, width 100% to 55% and back 4s cycle, +-6px sway, no full flip no mirror no dance, rebuilt every build"}
     json.dump(plan, open(os.path.join(x.work,"build-plan.json"),"w"), indent=1)
     print("PLAN", plan)
     parts = []
@@ -277,29 +324,23 @@ def main():
         "scale=7680:4320:flags=lanczos,zoompan=z='1+0.14*on/149':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,hue=s=0,vignette=angle=PI/6,format=yuv420p",
         f"aresample=48000,{LOUD}", ss=x.hook_start, t=5))
     parts.append(segment(f"{C}/intro.mp4", f"{x.work}/02-intro.mp4", VF, f"aresample=48000,{LOUD}"))
-    # main inputs: 0 source, 1 avatar, 2 meme1, 3 meme2, 4 pop, 5.. like states
-    like_fc = ""
-    prev = "bm2"
-    # pop card first so like check stays on top right
+    # main inputs: 0 source, 1 avatar, 2 meme1, 3 meme2, 4 pop, 5 like video
     fc = (f"[0:v]{VF}[base];"
         f"[1:v]fps=30[av];[base][av]overlay=W-w-10:H-h-70[ba];"
-        f"[2:v]scale=700:-1[m1];[ba][m1]overlay=(W-w)/2:(H-h)/2:enable='between(t,3,5.5)'[bm];"
-        f"[3:v]scale=700:-1[m2];[bm][m2]overlay=(W-w)/2:(H-h)/2:enable='between(t,11,13.5)'[bm2];"
-        f"[4:v]format=rgba,fade=t=in:st=16:d=0.3:alpha=1,fade=t=out:st=19.2:d=0.3:alpha=1[pop];"
-        f"[bm2][pop]overlay=50:70:enable='between(t,16,19.5)'[bp];")
-    prev = "bp"
-    for i, (_b,_n,_c,_m,t) in enumerate(LIKE):
-        t_end = LIKE[i+1][4] if i+1 < len(LIKE) else main_len
-        fc += f"[{prev}][{5+i}:v]overlay=W-w-18:140:enable='between(t,{t},{t_end})'[bl{i}];"
-        prev = f"bl{i}"
-    fc += (f"[{prev}]subtitles={ass}[v];"
+        f"[2:v]scale=700:-1[m1];[ba][m1]overlay=(W-w)/2:(H-h)/2:enable='between(t,3,5.5)+between(t,48,50.5)'[bm];"
+        f"[3:v]scale=700:-1[m2];[bm][m2]overlay=(W-w)/2:(H-h)/2:enable='between(t,25,27.5)+between(t,70,72.5)'[bm2];"
+        f"[4:v]format=rgba,fade=t=in:st=16:d=0.3:alpha=1,fade=t=out:st=19.2:d=0.3:alpha=1,"
+        f"fade=t=in:st=62:d=0.3:alpha=1,fade=t=out:st=65.2:d=0.3:alpha=1[pop];"
+        f"[bm2][pop]overlay=50:70:enable='between(t,16,19.5)+between(t,62,65.5)'[bp];"
+        f"[bp][5:v]overlay=W-w-18:140[bl];"
+        f"[bl]subtitles={ass}[v];"
         f"[0:a]silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.2,"
         f"apad,atrim=0:{main_len},aresample=48000,{LOUD}[a]")
     extra = [["-stream_loop","-1","-t",str(main_len),"-i",avatar_loop],
              ["-loop","1","-t",str(main_len),"-i",f"{C}/memes/meme-001.jpg"],
              ["-loop","1","-t",str(main_len),"-i",f"{C}/memes/meme-002.jpg"],
-             ["-loop","1","-framerate","30","-t",str(main_len),"-i",pop_path]]
-    extra += [["-loop","1","-t",str(main_len),"-i",p] for p in like_paths]
+             ["-loop","1","-framerate","30","-t",str(main_len),"-i",pop_path],
+             ["-t",str(main_len),"-i",like_video]]
     parts.append(segment(x.source, f"{x.work}/03-main.mp4", None, None,
         ss=x.main_start, t=main_len, extra_inputs=extra, fc=fc))
     card = os.path.join(x.work,"summary-card.png")
