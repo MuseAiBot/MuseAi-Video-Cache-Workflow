@@ -35,7 +35,7 @@ Read Part 1 plan and this flow, then follow step by step. Do not skip.
 
 1. Raw source only. One topic per episode. Title, thumbnail, and topic match.
 2. Hook first: strongest speech line, black-and-white zoom, no chat in hook.
-3. Real intro next. Never recreate a substitute intro.
+3. Real intro next: `intro/intro.mp4` (2425431 bytes, preset `presets/INTRO-PRESET.md`). Never recreate a substitute intro. No live chat in hook or intro, music silent in hook and intro.
 4. Main commentary: remove long silence, keep speech natural.
 5. Avatar main segment, bottom corner, no background. Lights/snow overlay when in flow.
 6. Subtitles main only, bottom, current word highlighted, never clipped.
