@@ -23,7 +23,7 @@
 
 ## Main
 - Cache this part in GitHub
-- Avatar loop cutout, 300px, half flip sway, width compresses halfway to 55% and back, never full flip, never mirror, never dancing, rebuilt every build, reused once completed
+- Avatar loop cutout, 300px, bottom of screen flush no gap, half flip sway width 100% to 55% and back 4s, never full flip, never mirror, never dancing, rebuilt every build, reused once completed
 - Like check streamer live chat style, same size same place as reference, narrow right column x1542 y140, 100% transparent background, each bot color coordinated badge and name in bot color, message white, never all white, workers thoughts and opinions, pre-text from transcript, bots only never automated
 - Pop up cards, rounded translucent card, colored icon, title and sub line, left side, fade in and out
   - All thoughts come from build transcript, never random or randomly generated
@@ -93,3 +93,5 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - Music bed Pokemon, Git-FED adds Drive, Muse saves GitHub, super low main only
 - Summary stats counted, never invent numbers or grade
 - Sounds his links only, swoosh FW82gDo5orM, dolphin v1MUeE4PZQ4, faahh right, got-eem, goat, disgusting, you-what, subscribe chime, gta wasted
+- Live check header and messages one piece, no space, together at all times
+- Live check header connected to chats, divider under header, first message directly below header no gap, fills down from header then scrolls up, one column
