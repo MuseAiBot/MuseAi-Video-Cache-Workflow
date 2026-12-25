@@ -22,7 +22,7 @@ Do this before building anything. Save this plan to GitHub first.
 7. Every download, cache piece, and action is stored in this repository automatically, same run, with name, source, bytes, and hash in the index.
 8. Meme plan: name, exact timestamp, trigger quote, why/context for every meme before encode. Plain memes only, no effects, one at a time, never over a pop card, funny/context exact line first. Empty or below-minimum schedule rejected before encode.
 9. Sound plan: every trigger sound listed with timestamp and reason before encode. Sounds low, never louder than voice.
-10. Commercial plan: odd episode commercial #1, even episode commercial #2, unless Git-FED orders otherwise.
+10. Commercial plan: odd episode `commercials/commercial-1.mp4`, even episode `commercials/commercial-2.mp4`, unless Git-FED orders otherwise.
 11. Save plan, checklist, and missing list to GitHub. Send updated repository link. Then build.
 
 Building process output: episode plan file in this repository, exact cache index, meme list, sound list, missing blockers, proof checklist.
@@ -37,7 +37,7 @@ Read Part 1 plan and this flow, then follow step by step. Do not skip.
 2. Hook first: strongest speech line, black-and-white zoom, no chat in hook.
 3. Real intro next: `intro/intro.mp4` (2425431 bytes, preset `presets/INTRO-PRESET.md`). Never recreate a substitute intro. No live chat in hook or intro, music silent in hook and intro.
 4. Main commentary: remove long silence, keep speech natural.
-5. Avatar main segment, bottom corner, no background. Lights/snow overlay when in flow.
+5. Avatar main segment: `avatar/avatar-loop.mov` from exact transparent cutout `avatar/avatar-cutout.png` (2666433 bytes, preset `presets/AVATAR-PRESET.md`), bottom-right, no background, 300px tall at 1080p, fake-flip sway, never covering subtitles. Lights/snow overlay when in flow.
 6. Subtitles main only, bottom, current word highlighted, never clipped.
 7. Screen never empty in main: plain meme and pop card rotation, visual event every 8-10 seconds, max empty gap 3 seconds.
 8. Memes plain as-is: no zoom, pan, push-in, filter, or animation. Center, bigger, topic/trigger matched.
@@ -45,7 +45,7 @@ Read Part 1 plan and this flow, then follow step by step. Do not skip.
 10. Fading transitions audio and video at every boundary. Nothing abrupt.
 11. Music under main commentary only, volume 0.015 reference. Music ends when commentary ends. No music in summary, commercial, or end card.
 12. Summary segment after main: text summary, no grade, no score, no letter, no percentage.
-13. Commercial after summary, alternating odd/even as planned.
+13. Commercial after summary: odd episode `commercials/commercial-1.mp4` (4277857 bytes, 15.023 seconds), even episode `commercials/commercial-2.mp4` (5088511 bytes, 10.000 seconds), preset `presets/COMMERCIAL-PRESET.md`. Fades in and out, music never through ad.
 14. End subscribe card `endcard/subscribe-card.mp4` (14219856 bytes, preset `presets/ENDCARD-PRESET.md`) last piece after official ending, future videos. Old Subscribe by Meta baked card removed.
 15. End sounds low: fanfare and subscribe chime reference below, fade last 2 seconds.
 16. 1920x1080. No color correction, no B-roll unless Git-FED orders it.
