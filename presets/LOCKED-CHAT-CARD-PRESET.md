@@ -1,8 +1,5 @@
-# Locked Chat Card Preset
-
-- Transparent live chat, no border, no panel, right edge, readable, moving entire main.
-- Colored username, MOD badge, white message text, regular viewers, unique arrivals step-motion.
-- Never static snapshots swapped. Never live-check panel.
-- No chat usernames or messages stored in this repository. Style only.
-- Pop card: transparent background, rounded inset, real icon top, per-card color, white first line, colored second line, corner position, hard in/out, never simultaneous with meme.
-- Card text short, topic exact, one topic only.
+# Like Check Preset
+Same size same place as reference: streamer live chat, 360px right column at x1542 y140 at 1080p.
+100% transparent, LIVE CHAT header, thoughts only no fact-check.
+Badge colored text, each bot name color coordinated, message white under name, never all white.
+Bots only never automated, thoughts from build transcript, stack one by one.

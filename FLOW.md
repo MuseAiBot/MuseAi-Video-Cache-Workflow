@@ -23,8 +23,9 @@
 
 ## Main
 - Cache this part in GitHub
-- Avatar loop cutout, 300px, fake-flip sway, reused once completed
-- Like check, 100% transparent background, workers thoughts and opinions, pre-text from transcript, bots only never automated
+- Avatar loop cutout, 300px, fake-flip sway real flip every 2 seconds plus sway, rebuilt every build, reused once completed
+- Like check streamer live chat style, same size same place as reference, narrow right column x1542 y140, 100% transparent background, each bot color coordinated badge and name in bot color, message white, never all white, workers thoughts and opinions, pre-text from transcript, bots only never automated
+- Pop up cards, rounded translucent card, colored icon, title and sub line, left side, fade in and out
   - All thoughts come from build transcript, never random or randomly generated
 - Adobe thick pop-up subtitles, words pop in one by one, current word yellow, condensed bold 72px, thick black outline, bottom center
 - Memes, pop cards
@@ -76,3 +77,10 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - All builders and workers replaced daily, delete old builders, build new daily, no old cache
 - Cache and everything needed goes GitHub, never Drive
 - No scatter pieces data or cache ever again, everything done downloaded used goes GitHub repo
+- Every builder mistake replace builder with one that knows what to do
+- More than 1 builder, other builders help first builder sole task
+- Hook upscale before zoom, no shake
+- Hook upscale 7680x4320 before zoompan, no shake
+- Live check placement x1477-1920 y138-692 at 1920x1080, save placement format future videos
+- Live check 1 new message every 1-3 seconds at all times
+- Live check starts both intros end, no stop until after video over
