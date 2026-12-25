@@ -23,7 +23,7 @@
 
 ## Main
 - Cache this part in GitHub
-- Avatar loop cutout, 300px, fake-flip sway real flip every 2 seconds plus sway, rebuilt every build, reused once completed
+- Avatar loop cutout, 300px, half flip sway, width compresses halfway to 55% and back, never full flip, never mirror, never dancing, rebuilt every build, reused once completed
 - Like check streamer live chat style, same size same place as reference, narrow right column x1542 y140, 100% transparent background, each bot color coordinated badge and name in bot color, message white, never all white, workers thoughts and opinions, pre-text from transcript, bots only never automated
 - Pop up cards, rounded translucent card, colored icon, title and sub line, left side, fade in and out
   - All thoughts come from build transcript, never random or randomly generated
@@ -84,3 +84,12 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - Live check placement x1477-1920 y138-692 at 1920x1080, save placement format future videos
 - Live check 1 new message every 1-3 seconds at all times
 - Live check starts both intros end, no stop until after video over
+- Avatar fake almost flip swaying motion, not real flip, not dancing
+
+- Avatar half flip sway, studied from videos, width halfway and back, no full flip, no dance
+- Live check fills up, new message flies in bottom every 1-3 seconds, older messages go up, top leaves
+- Builders fail, replace builder
+- Hook subtitles same Adobe pop-up style, no live check on hook or intro
+- Music bed Pokemon, Git-FED adds Drive, Muse saves GitHub, super low main only
+- Summary stats counted, never invent numbers or grade
+- Sounds his links only, swoosh FW82gDo5orM, dolphin v1MUeE4PZQ4, faahh right, got-eem, goat, disgusting, you-what, subscribe chime, gta wasted
