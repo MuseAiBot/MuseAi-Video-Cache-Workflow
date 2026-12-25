@@ -46,7 +46,7 @@ Read Part 1 plan and this flow, then follow step by step. Do not skip.
 11. Music under main commentary only, volume 0.015 reference. Music ends when commentary ends. No music in summary, commercial, or end card.
 12. Summary segment after main: text summary, no grade, no score, no letter, no percentage.
 13. Commercial after summary, alternating odd/even as planned.
-14. End card v2 last piece after official ending, future videos. Old Subscribe by Meta baked card removed.
+14. End subscribe card `endcard/subscribe-card.mp4` (14219856 bytes, preset `presets/ENDCARD-PRESET.md`) last piece after official ending, future videos. Old Subscribe by Meta baked card removed.
 15. End sounds low: fanfare and subscribe chime reference below, fade last 2 seconds.
 16. 1920x1080. No color correction, no B-roll unless Git-FED orders it.
 17. Save build script, inputs index, output receipt, contact frames, and sound numbers to GitHub after build. Send updated repository link.
