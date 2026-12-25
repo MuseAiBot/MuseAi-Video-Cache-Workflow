@@ -1,119 +1,58 @@
-# Video Flow
+# Video Flow — updated
 
-## Build Attack Plan
-- Cache this part in GitHub
-- Remove silence first
-- Transcript first
-- Thoughts from build transcript, never random
-- Presets everything
-- Workers one at a time
-- Build captions subtitles ready
-- Build meme placements and needed memes, save later reuse
-- Build live check chat ready add
-- Silence map before plan
-- Meme sound index by transcript keyword
-- Contact sheet proof before render
+## Build attack plan
+- Remove silence first. No silence over 2 seconds anywhere.
+- Transcript first. Mark sounds, memes, cards, and live-check thoughts on the transcript.
+- All thoughts come from the build transcript, never random.
+- Presets everything. Inserted/user-given/repo pieces are used as-is; do not regenerate what is already there.
+- Workers one at a time. Read this flow before every action.
+- Captions/subtitles ready before build. Meme placements and needed memes ready before build, saved for later reuse.
+- Live-check chat ready before build.
+- Always finish full episodes unless told otherwise.
+- New changes get new workers/builders: delete the old builder, build brand-new, tell the new builder the change.
+- Muse5 never caches or uploads cache. Repo cache is existing source, used exactly as-is.
+- Cache home: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow — GitHub only, nothing scattered, asset cache never deleted, deletions approved or held.
+- ETA answer is a time. No dates at the top.
 
 ## Order
-- Cache this part in GitHub
-1. Black-and-white hook, smooth slow push-in, 7680 upscale before zoompan, no shake, vignette, 5 seconds main point or best part, marked transcript build
-2. Intro, never change or edit
-3. Main commentary
-4. AI SUMMARY card, black gold border, title, 3 lines, stats, thought box, avatar bottom-left, Git-FED raw Streamlabs summary audio over card
-5. THIS VIDEO IS BROUGHT TO YOU BY black card, cut piece, never change or edit
-6. Commercial, never change or edit
-7. Thanks for watching, Like, Subscribe end, cut piece full length, never change or edit
+1. Black-and-white hook first, always. Main point/best part from marked transcript, longer than 5 seconds, smooth slow push-in, 7680x4320 upscale before zoom, no shake, vignette, fade in and fade out, no subtitles, no live check.
+2. Intro, never change or edit. Subscribe gif after the comedy Git-FED intro with the Deep Whoosh swoosh.
+3. Main commentary.
+4. AI SUMMARY card: black with gold border, title, 3 lines, counted stats only (never invent numbers or a grade), thought box, summary audio over the card.
+5. THIS VIDEO IS BROUGHT TO YOU BY black card, cut piece, never change or edit.
+6. Commercial, never change or edit.
+7. End screen supplied by Git-FED, full 20 seconds, never change or edit: THANKS FOR WATCHING, WATCH NEXT and KEEP WATCHING boxes left, SUBSCRIBE Fedpromptly right, ticker top, avatar bottom center. File: workspace/user/media_library/video/5b/5b6abde0f7123070e4c419bf7b91fb5f09593cfed4dff9b6213d8b20ca97c5c2.mp4
 
 ## Main
-- Cache this part in GitHub
-- Avatar loop cutout, 300px, bottom of screen flush no gap, half flip sway width 100% to 55% and back 4s, never full flip, never mirror, never dancing, rebuilt every build, reused once completed
-- Like check streamer live chat style, same size same place as reference, narrow right column x1542 y140, 100% transparent background, each bot color coordinated badge and name in bot color, message white, never all white, workers thoughts and opinions, pre-text from transcript, bots only never automated
-- Pop up cards, rounded translucent card, colored icon, title and sub line, left side, fade in and out
-  - All thoughts come from build transcript, never random or randomly generated
-- Adobe thick pop-up subtitles, words pop in one by one, current word yellow, condensed bold 72px, thick black outline, bottom center
-- Memes, pop cards
-- No pink effect, lights removed
+- Avatar: Git-FED's sway.webp only, provided, never edit or create, never Muse trash/repo cutout. A little smaller than 300px, about 240-250px, right side under the live check, a little off the right wall (about 40-60px breathing room), touching the bottom of the screen with no gap. Half-flip sway, width 100% to 55% and back over 4 seconds, never full flip, never mirror, never dancing, no angles.
+- Live check: streamer live-chat style, right column x1477-1920 y138-692 at 1920x1080, 100% transparent background, no divider line, header and messages one connected piece, first message directly below the header, fills down then scrolls up, new message flies in at the bottom every 1-3 seconds, older messages move up and the top leaves. Each bot badge and name in the bot color, message white, never all white. Thoughts pre-texted from the transcript.
+- Pop-up cards: left side, square shape, about 440, lower, rounded translucent card, colored icon, title and sub line, fade in and out. Thoughts from the transcript only.
+- Subtitles that pop: Adobe thick pop-up style, words build/pop in one by one, exactly one current word yellow and the previous word back to white, whole line pops with overshoot then settles, condensed bold about 72-80px, thick black outline, no black box, bottom center, clear of avatar/live check/cards/memes. No subtitles on hook, intro, summary, brought-to-you-by, commercial, or end screen.
+- Memes: pop cards, context from the transcript, saved for reuse, no repeats back to back.
+- No pink effect, lights removed, no face zooming, simple, cut corners.
+- Only use what Git-FED gives or what is in the repo. New videos, new topic, start from scratch each time.
 
-## Sounds
-- Cache this part in GitHub
-- Semi-bad: duck
-- Shit, bullshit, shitty: never censored
-- Serious: bruh
-- Caught: gotcha
-- Monumental: drum roll
-- Shocking: crowd gasp
-- Real bad: dolphin lowered
-- End: stinger, subscribe swoosh
+## Ending timing — music and video end at the right time
+- Everything besides music ends before the AI SUMMARY: live check, avatar, cards, memes, and subtitles are all off at the summary.
+- Voice stops and fades away before the AI SUMMARY.
+- Music fades away before the AI SUMMARY as well.
+- Voice and music fade away together into the summary, ending right when the summary starts. No abrupt cut, no silence over 2 seconds, summary audio starts clean after the fade.
+- Summary, brought-to-you-by, commercial, and end screen stay clean: no live check, avatar overlay, cards, memes, or subtitles on them.
 
-## Rules
-- Cache this part in GitHub
-- Simple, cut corners, no face zooming
-- Workers one at a time
-- Music silent intro, super low main, off summary, ad, end
-- Remove silence first
-- No silence over 2 seconds anywhere
-- Preset everything
-- Used sounds and memes matter most
-- No dates at top
+## Music and sounds
+- Music: Pokemon bed, silent intro, super low under the voice in main only, lowered further Dec 25, fades away before the AI SUMMARY, off summary/ad/end.
+- Sounds from Git-FED's links only. Semi-bad: duck. Serious: bruh. Caught: gotcha. Monumental: drum roll. Shocking: crowd gasp. Real bad: dolphin lowered. End: stinger and Deep Whoosh swoosh FW82gDo5orM. Repo subscribe-swoosh is banned, never use it.
+- Shit, bullshit, shitty: never censored.
+- One loudness target. Nothing louder than the voice. No volume jumps.
 
-## Repository
-- Cache this part in GitHub
-https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
+## Workers
+- All builders and workers replaced daily and on every change or mistake: delete the old, build new, no old normalized cache.
+- Workers: automated repetitive work only, communicative, ETA and progress.
+- Muse3: custom/new jobs. Workers only take a task after Muse3 finished it and Git-FED approved it.
+- More than one builder: extra builders help the first builder's sole task.
+- Review, check, verify, report: frame proof, subtitle pop proof, music/voice loudness and fade timing proof, avatar size/position proof, end-screen timestamps, silence check. No proof, no show.
 
-GitHub only, update before and after, daily update, cache never removed, deletions approved or held.
-
-## Workflow
-- Cache this part in GitHub
-1. Building process
-2. Video editing flow
-3. Review, check, verify, report
-
-## Suggestions
-- Mark sounds transcript
-- Pre-render hook, summary, commercial, end
-- One loudness target
-- Contact sheet proof
-- Reuse cache index
-- Always finish full episodes unless told otherwise
-- Builder deletes old normalized cache and builds new daily, never uses old cache, asset cache never deleted
-- Before reset issues: volume jumps, silent gaps, repeated memes, wrong pop cards, subtitle mistakes, loud summaries. Prevent repeat.
-- All builders and workers replaced daily, delete new builders, build new daily, no old cache
-- Cache and everything needed goes GitHub, never Drive
-- No scatter pieces data or cache ever again, everything done downloaded used goes GitHub repo
-- Every builder mistake replace builder with one that knows what to do
-- More than 1 builder, other builders help first builder sole task
-- Hook upscale before zoom, no shake
-- Hook upscale 7680x4320 before zoompan, no shake
-- Live check placement x1477-1920 y138-692 at 1920x1080, save placement format future videos
-- Live check 1 new message every 1-3 seconds at all times
-- Live check starts both intros end, no stop until after video over
-- Avatar fake almost flip swaying motion, not real flip, not dancing
-
-- Avatar half flip sway, studied from videos, width halfway and back, no full flip, no dance
-- Live check fills up, new message flies in bottom every 1-3 seconds, older messages go up, top leaves
-- Builders fail, replace builder
-- No subtitles in the black-and-white hook intro, no live check on hook or intro (Git-FED 2026-12-25 2:30 PM EST). Subtitles are main commentary only.
-- Read this workflow word for word before every editing action. Reading it is part of the workflow. Check the action against it before acting, latest Git-FED order outranks old lines (Git-FED 2026-12-25 2:31 PM EST).
-- Music bed Pokemon, Git-FED adds Drive, Muse saves GitHub, super low main only
-- Summary stats counted, never invent numbers or grade
-- Sounds his links only, swoosh FW82gDo5orM, dolphin v1MUeE4PZQ4, faahh right, got-eem, goat, disgusting, you-what, subscribe chime, gta wasted
-- Live check header and messages one piece, no space, together at all times
-- Live check header connected to chats, divider under header, first message directly below header no gap, fills down from header then scrolls up, one column
-- All tests deleted, cache needed then delete, rejected test builder worker trashed
-- All test items cached then deleted or deleted after use with builders workers, new flow new workers builders replace old without hesitation
-- new workers stopped deleted replaced even mid work
-- Use cache from GitHub for all videos test or not
-
-Pop up card exact look and size (Git-FED screenshots 2026-12-25 2:04 PM EST, "this is what a pop up card looks like 100%", "that size exactly"): black rounded rectangle, bright blue/cyan border, blue dot top center, small white word above, larger blue bold word below, centered text, lots of black space, left side. Measured 215x160 px in his approx 879x494 player screenshot, approx 470x350 px at x approx 40, y approx 460 in 1920x1080. Never overlap meme center, live check right, subtitles bottom center, avatar bottom right. Reference screenshots saved in media library Screenshot_2026-12-25_140212.png, Screenshot_2026-12-25_140249.png, Screenshot_2026-12-25_140244.png.
-
-Provided avatar exact file: sway.webp from Drive 1J5jAILxqsOIjAKtk5UmG5sXCmHVRJw4o, 10,649,576 bytes, SHA-256 4e88dfb43f7a3c510874f909c200d33783c4551650b3750f03f6b9c68b4a90ae. Semi flip avatar under the live check, bottom right. Add only, never edit, change, alter, transcode, or substitute cutout/loop. Same exact file goes in GitHub cache.
-
-Music bed exact file: Pokemon lofi mp3 from Drive 1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4, 301,578,448 bytes. Too big for a normal GitHub repo file (100 MB limit), never compress or split silently. Exact-file GitHub home to verify is a Release asset.
-
-Music file location (Git-FED 2026-12-25 2:25 PM EST): the music lives in Google Drive https://drive.google.com/file/d/1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4/view?usp=sharing for Muse and side chats that need the file. For public information, the music is the GitHub Release asset on MuseAiBot/MuseAi-Video-Cache-Workflow. Side chats needing the file go to Google Drive, or download the song and keep it in system files. Half kept in system: ~/workspace/remove-silence-takeover/music/pokemon-chill-lofi-half.mp3, first half only, 3,769.730612 seconds, 150,790,313 bytes, SHA-256 b903ab9d8ade6050db36ae85b2282d149eb6233cde12dedb94f061e23e0642c9, cut from exact original 7,539.461200 seconds, 301,578,448 bytes, SHA-256 6905968bb4b9b8e52d89947a1ff12f5abb47f68bf57ee5b4a6342c42f9987d5e. Never need the full thing for builds.
-
-Music bed ready, volume cut in advance (Git-FED 2026-12-25 2:29 PM EST): volume cut by 75 percent to 25 percent, about -12 dB, prepared now so editing simply adds it with no second thought and no volume adjustment in editing. Add-as-is versions live in ~/workspace/remove-silence-takeover/music/bed-ready/: pokemon-main-bed-half-volume25.mp3 plus pokemon-main-bed-01-volume25.mp3 through pokemon-main-bed-26-volume25.mp3, index at bed-ready/INDEX.md with use, start, end, duration, size, SHA-256, and volume proof. Original, half, and pieces in music/ and music/pieces/ are source only, never add those directly. Bed-ready is super low main commentary only, silent intro, off summary, commercial, and end. Proof: source sample mean -10.0 dB max 0.0 dB, bed-ready mean -22.0 dB max -12.0 dB.
-
-One piece at a time (Git-FED 2026-12-25 2:08 PM EST): no more full edits and renders. Get one part right, show proof, get his verdict, then move forward to the next part. Test, workers, and builders that skip the flow get deleted first before starting over.
-Build it all in pieces, even if it takes days, it will be right (Git-FED 2026-12-25 2:10 PM EST). Order: podcast, transcript, intros, that is all for now. Step one: upscaled black and white zoom in on a key part from the transcript. Everything else later, one step at a time, his verdict on each piece before moving forward.
-Hook zoom: the screen shakes when it is downscaled (Git-FED 2026-12-25 2:12 PM EST). Cache the upscaled zoom effect as a 3840x2160 master segment plus builder script, preset, and per-frame crop track JSON in GitHub. Never throw away the upscaled frames and show only a 1920 downscale as proof. Downscale only at final export, if at all.
+## Canonical status
+- Episode 1 was called "looking outstanding" Dec 25. This updated flow becomes canonical only if Git-FED approves the fixed new test. Not canonical yet.
+- Subtitle timing: follow the voice, not the transcript segments. Use word timestamps (transcript-chat-everything-2026-12-23.zip transcript.json) remapped through the locked silence cut list. Never spread words evenly across a transcript segment.
+- Builder zip given Dec 25 16:41 EST: workspace/user/files/video_builder.zip (assemble.py, proof.py, hook_zoom.py, shake_check.py, job.example.json). Use as base for next episode builder, updated to this flow first: avatar 250px off right wall, lower music, voice+music fade before summary, user end screen, Deep Whoosh not subscribe-swoosh, word-timestamp subtitles, memes in job file.

@@ -1,0 +1,32 @@
+{
+ "source": "src.mp4",
+ "main_range": [
+  86,
+  110
+ ],
+ "words": "words.json",
+ "chat": "chat.json",
+ "cards": "cards.json",
+ "memes": "memes.json",
+ "summary": "summary.mp4",
+ "music": [
+  "bed.wav"
+ ],
+ "episode": 1,
+ "poster": [
+  768,
+  540
+ ],
+ "real_bad": [
+  "badword"
+ ],
+ "semi_bad": [
+  "duckword"
+ ],
+ "sounds": [
+  {
+   "t": 101,
+   "name": "confirm-select"
+  }
+ ]
+}
