@@ -7,7 +7,9 @@ upscale before zoompan, no shake, vignette) -> intro (never change/edit)
 -> Thanks for watching / Like / Subscribe end (full, never change/edit).
 Main: avatar 300px half flip sway (width compresses halfway to 55% and back,
 never full flip, never mirror, never dancing, rebuilt every build), like check streamer
-live chat style, smaller, narrow right column, 100% transparent
+live chat style, smaller, narrow right column, header connected to chats
+(divider under header, first message directly below, no gap, fills down
+then scrolls up), 100% transparent
 background, bots only never automated, each bot color coordinated
 (badge and name in that bot color, message white, never all white),
 thoughts from build transcript never random, thick Adobe pop-up
@@ -112,14 +114,14 @@ def esc(s): return s.replace("\\","\\\\").replace(":","\\:").replace("'","\\'").
 # ---------- avatar gentle sway ----------
 def make_avatar_loop(cutout, out, seconds=4, fps=30, height=300):
     """Half flip sway: width compresses halfway (100% to 55%) and back
-    over a 4s cycle, +-6px side sway, +-3px bob, +-1.2deg tilt.
-    Never full flip, never mirror, never dancing. Canvas 400x340,
-    avatar 300px tall. Alpha qtrle mov, loopable."""
+    over a 4s cycle, +-6px side sway, +-1.2deg tilt, bottom planted.
+    Never full flip, never mirror, never dancing. Canvas 400x320, avatar 300px tall anchored flush to canvas bottom
+    (overlay H-h = bottom of screen, no gap). Alpha qtrle mov, loopable."""
     from PIL import Image
     av = Image.open(cutout).convert("RGBA")
     av = av.crop(av.getchannel("A").getbbox())
     w = round(av.width * height / av.height); av = av.resize((w, height), Image.LANCZOS)
-    W, H = 400, 340
+    W, H = 400, 320
     frames = []
     for i in range(seconds * fps):
         t = i / fps
@@ -129,7 +131,7 @@ def make_avatar_loop(cutout, out, seconds=4, fps=30, height=300):
         img = img.rotate(1.2 * math.sin(phase), resample=Image.BICUBIC, expand=True)
         canvas = Image.new("RGBA", (W, H), (0,0,0,0))
         x = (W - img.width)//2 + round(6 * math.sin(phase))
-        y = (H - img.height)//2 + round(3 * math.sin(2*phase))
+        y = H - img.height  # bottom planted on screen bottom, no bob gap
         canvas.alpha_composite(img, (x, y))
         frames.append(canvas.tobytes())
     run(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgba",
@@ -173,11 +175,13 @@ def like_schedule(main_len):
     return times
 
 def make_like_check_video(work, main_len, fps=15):
-    """Alpha overlay video: new message flies in at bottom every 1-3s,
-    older messages move up, top ones leave. Narrow 360px column,
-    colored badge+name per bot, white message, transparent, header."""
+    """Alpha overlay video: ONE connected column. Header at top, divider
+    line under header, first message directly under divider, no gap.
+    Messages fill down from header, then older messages move up and top
+    ones leave as new message flies in every 1-3s. Narrow 360px column,
+    colored badge+name per bot, white message, transparent."""
     from PIL import Image, ImageDraw, ImageFont
-    W,H = 360,620; BH = 58
+    W = 360; HH = 52; BH = 62; H = HH + 8*BH + 6  # 554, header+8 chats connected
     fb=ImageFont.truetype(FONTB,20); fm=ImageFont.truetype(FONTR,18)
     fh=ImageFont.truetype(FONTB,19); fs=ImageFont.truetype(FONTR,14)
     fbd=ImageFont.truetype(FONTB,14)
@@ -194,11 +198,14 @@ def make_like_check_video(work, main_len, fps=15):
         text((bw,0),name,fb,color)
         text((2,26),msg,fm,(255,255,255))
         blocks.append(im)
-    header=Image.new("RGBA",(W,52),(0,0,0,0)); d=ImageDraw.Draw(header)
+    header=Image.new("RGBA",(W,HH),(0,0,0,0)); d=ImageDraw.Draw(header)
     d.ellipse([2,6,16,20],fill=(255,40,40,255))
     d.text((24,4),"LIVE CHAT",font=fh,fill=(0,0,0,220)); d.text((22,2),"LIVE CHAT",font=fh,fill=(255,255,255,255))
     d.text((24,28),"thoughts only, no fact-check",font=fs,fill=(0,0,0,220))
     d.text((22,26),"thoughts only, no fact-check",font=fs,fill=(220,220,220,255))
+    # divider connects header to chats: full column width, chats start right below
+    d.line([(0,HH-2),(W,HH-2)],fill=(0,0,0,200),width=3)
+    d.line([(0,HH-3),(W,HH-3)],fill=(255,255,255,230),width=2)
     out=os.path.join(work,"like-check.mov")
     proc=subprocess.Popen(["ffmpeg","-y","-v","error","-f","rawvideo","-pix_fmt","rgba",
         "-s",f"{W}x{H}","-r",str(fps),"-i","-","-c:v","qtrle","-pix_fmt","argb",out],
@@ -214,10 +221,12 @@ def make_like_check_video(work, main_len, fps=15):
             ease=1-(1-p)*(1-p)
             visible=arrived[-8:]
             for slot,idx in enumerate(visible):
-                from_bottom=(len(visible)-1-slot)
-                y_target=H-10-BH-from_bottom*BH
-                y=round(y_target+(1-ease)*BH)
-                if y<48: continue
+                # connected to header: stack starts at HH, no gap, fills down,
+                # then scrolls up (all shift one slot) once full
+                y_target=HH+slot*BH
+                shift=BH if (idx==arrived[-1] or n>8) else 0
+                y=round(y_target+(1-ease)*shift)
+                if y<HH-4 and idx!=arrived[-1]: continue
                 blk=blocks[idx % len(blocks)]
                 if idx==arrived[-1] and p<1:
                     blk=blk.copy(); a=blk.getchannel("A").point(lambda v:int(v*p)); blk.putalpha(a)
@@ -315,8 +324,8 @@ def main():
     plan = {"hook_start":x.hook_start,"main":[x.main_start,x.main_end],"words":len(words),
             "sounds_triggered":sounds,"memes":["meme-001@3","meme-002@25","meme-001@48","meme-002@70"],
             "pop_card":"main+16 and main+62 rounded translucent colored icon",
-            "like_check":f"streamer live chat same size same place, 360px x1542 y140, scrolling up, {len(like_times)} messages every 1-3s, bot badge+name color, message white, transparent, bots only, transcript thoughts",
-            "avatar":"half flip sway 300px, width 100% to 55% and back 4s cycle, +-6px sway, no full flip no mirror no dance, rebuilt every build"}
+            "like_check":f"streamer live chat same size same place, 360px x1542 y140, header connected to chats divider no gap fills down then scrolls up, {len(like_times)} messages every 1-3s, bot badge+name color, message white, transparent, bots only, transcript thoughts",
+            "avatar":"bottom of screen flush (overlay H-h), half flip sway 300px, width 100% to 55% and back 4s cycle, +-6px sway, no full flip no mirror no dance, rebuilt every build"}
     json.dump(plan, open(os.path.join(x.work,"build-plan.json"),"w"), indent=1)
     print("PLAN", plan)
     parts = []
@@ -326,7 +335,7 @@ def main():
     parts.append(segment(f"{C}/intro.mp4", f"{x.work}/02-intro.mp4", VF, f"aresample=48000,{LOUD}"))
     # main inputs: 0 source, 1 avatar, 2 meme1, 3 meme2, 4 pop, 5 like video
     fc = (f"[0:v]{VF}[base];"
-        f"[1:v]fps=30[av];[base][av]overlay=W-w-10:H-h-70[ba];"
+        f"[1:v]fps=30[av];[base][av]overlay=W-w-10:H-h[ba];"
         f"[2:v]scale=700:-1[m1];[ba][m1]overlay=(W-w)/2:(H-h)/2:enable='between(t,3,5.5)+between(t,48,50.5)'[bm];"
         f"[3:v]scale=700:-1[m2];[bm][m2]overlay=(W-w)/2:(H-h)/2:enable='between(t,25,27.5)+between(t,70,72.5)'[bm2];"
         f"[4:v]format=rgba,fade=t=in:st=16:d=0.3:alpha=1,fade=t=out:st=19.2:d=0.3:alpha=1,"
