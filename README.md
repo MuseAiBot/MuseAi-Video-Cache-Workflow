@@ -1,3 +1,5 @@
+![Rule number 1 never overlap or change assets](images/Rule%20number%201%20never%20overlap%20or%20change%20assets.png)
+
 # MuseAi Video Cache Workflow
 
 ![MuseAi Video one place](images/hero.png)
