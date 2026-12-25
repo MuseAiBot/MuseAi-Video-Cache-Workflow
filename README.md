@@ -6,7 +6,13 @@
 
 One place for every video cache piece, workflow, study, receipt, and asset index. Nothing scattered.
 
+Cache is the heart and body of this repository. See [Cache heart](CACHE-HEART.md).
+
 ## Law
+- Cache never removed.
+- Add and edit more than delete, every daily update.
+- Remove unneeded non-cache only. Deletions approved by Git-FED, or held on the remove list.
+- No dates at the top of files or lists.
 - Save to GitHub before and after every action.
 - Updated repository link reported every time: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 - End of day: one Google Drive folder backup.
@@ -15,8 +21,12 @@ One place for every video cache piece, workflow, study, receipt, and asset index
 - Never publish videos. Draft only.
 
 ## Start here
-- [Restart list](RESTART-LIST.md)
+- [Cache heart](CACHE-HEART.md)
+- [Flow](FLOW.md)
 - [3-piece workflow](WORKFLOW.md)
+- [Normalized segment cache](cache/INDEX.md)
 - [Universal needed list](UNIVERSAL-NEEDED-LIST.md)
 - [Study index](studies/INDEX.md)
+- [Restart list](RESTART-LIST.md)
+- [Remove list, held](REMOVE-LIST.md)
 - [Receipt](RECEIPT.md)
