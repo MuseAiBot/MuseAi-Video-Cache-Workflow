@@ -94,3 +94,13 @@ Do this after every build. Save report to GitHub, send updated repository link.
 12. Save report, frames, and receipt to GitHub after review. Send updated repository link every time.
 
 Review output: report file in this repository with pass/fail per gate, every issue, every missed item, and what in the building process did not come to fruition.
+
+## Exact flow from videos, study again
+1. Black-and-white hook smooth slow push-in, 7680 upscale before zoompan, no shake, vignette, 5 seconds main point marked transcript.
+2. Intro never change or edit.
+3. Main: avatar 300px, like check transparent bots only thoughts from transcript, thick Adobe pop-up subtitles words pop in one by one current word yellow, memes, pop cards, no pink effect, lights removed.
+4. AI SUMMARY card black gold border title 3 lines stats thought box avatar bottom-left, raw Streamlabs summary audio over card.
+5. THIS VIDEO IS BROUGHT TO YOU BY black card cut piece never change or edit.
+6. Commercial never change or edit.
+7. Thanks for watching Like Subscribe end cut piece full length never change or edit.
+Builder deletes old normalized cache and builds new daily, never uses old cache. Asset cache never deleted. All builders and workers replaced daily, delete old builders, build new daily, no old cache.
