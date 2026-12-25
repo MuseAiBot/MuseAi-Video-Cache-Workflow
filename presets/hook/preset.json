@@ -1,0 +1,27 @@
+{
+  "piece": 1,
+  "name": "upscaled-bw-zoom-hook",
+  "source": "/home/hatch/workspace/transcripts/2026-12-23-17-28-21/source.mp4",
+  "source_name": "2026-12-23 17-28-21.mp4",
+  "start": 76.48,
+  "end": 82.42,
+  "duration": 5.939999999999998,
+  "master": [
+    3840,
+    2160
+  ],
+  "fps": 60,
+  "zoom": [
+    1.0,
+    1.14
+  ],
+  "zoom_ease": "smoothstep",
+  "poster_center_norm": [
+    0.404,
+    0.324
+  ],
+  "black_and_white": true,
+  "vignette": true,
+  "subtitles": "none",
+  "audio": "hook audio kept, no loudnorm"
+}

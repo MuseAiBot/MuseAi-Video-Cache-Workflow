@@ -10,6 +10,9 @@
 - Build captions subtitles ready
 - Build meme placements and needed memes, save later reuse
 - Build live check chat ready add
+- Silence map before plan
+- Meme sound index by transcript keyword
+- Contact sheet proof before render
 
 ## Order
 - Cache this part in GitHub
@@ -89,9 +92,26 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - Avatar half flip sway, studied from videos, width halfway and back, no full flip, no dance
 - Live check fills up, new message flies in bottom every 1-3 seconds, older messages go up, top leaves
 - Builders fail, replace builder
-- Hook subtitles same Adobe pop-up style, no live check on hook or intro
+- No subtitles in the black-and-white hook intro, no live check on hook or intro (Git-FED 2026-12-25 2:30 PM EST). Subtitles are main commentary only.
+- Read this workflow word for word before every editing action. Reading it is part of the workflow. Check the action against it before acting, latest Git-FED order outranks old lines (Git-FED 2026-12-25 2:31 PM EST).
 - Music bed Pokemon, Git-FED adds Drive, Muse saves GitHub, super low main only
 - Summary stats counted, never invent numbers or grade
 - Sounds his links only, swoosh FW82gDo5orM, dolphin v1MUeE4PZQ4, faahh right, got-eem, goat, disgusting, you-what, subscribe chime, gta wasted
 - Live check header and messages one piece, no space, together at all times
 - Live check header connected to chats, divider under header, first message directly below header no gap, fills down from header then scrolls up, one column
+- All tests deleted, cache needed then delete, rejected test builder worker trashed
+- All test items cached then deleted or deleted after use with builders workers, new flow new workers builders replace old without hesitation
+- Old workers stopped deleted replaced even mid work
+- Use cache from GitHub for all videos test or not
+
+Pop up card exact look and size (Git-FED screenshots 2026-12-25 2:04 PM EST, "this is what a pop up card looks like 100%", "that size exactly"): black rounded rectangle, bright blue/cyan border, blue dot top center, small white word above, larger blue bold word below, centered text, lots of black space, left side. Measured 215x160 px in his approx 879x494 player screenshot, approx 470x350 px at x approx 40, y approx 460 in 1920x1080. Never overlap meme center, live check right, subtitles bottom center, avatar bottom right. Reference screenshots saved in media library Screenshot_2026-12-25_140212.png, Screenshot_2026-12-25_140249.png, Screenshot_2026-12-25_140244.png.
+
+Provided avatar exact file: sway.webp from Drive 1J5jAILxqsOIjAKtk5UmG5sXCmHVRJw4o, 10,649,576 bytes, SHA-256 4e88dfb43f7a3c510874f909c200d33783c4551650b3750f03f6b9c68b4a90ae. Semi flip avatar under the live check, bottom right. Add only, never edit, change, alter, transcode, or substitute cutout/loop. Same exact file goes in GitHub cache.
+
+Music bed exact file: Pokemon lofi mp3 from Drive 1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4, 301,578,448 bytes. Too big for a normal GitHub repo file (100 MB limit), never compress or split silently. Exact-file GitHub home to verify is a Release asset.
+
+Music file location (Git-FED 2026-12-25 2:25 PM EST): the music lives in Google Drive https://drive.google.com/file/d/1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4/view?usp=sharing for Muse and side chats that need the file. For public information, the music is the GitHub Release asset on MuseAiBot/MuseAi-Video-Cache-Workflow. Side chats needing the file go to Google Drive, or download the song and keep it in system files. Half kept in system: ~/workspace/remove-silence-takeover/music/pokemon-chill-lofi-half.mp3, first half only, 3,769.730612 seconds, 150,790,313 bytes, SHA-256 b903ab9d8ade6050db36ae85b2282d149eb6233cde12dedb94f061e23e0642c9, cut from exact original 7,539.461200 seconds, 301,578,448 bytes, SHA-256 6905968bb4b9b8e52d89947a1ff12f5abb47f68bf57ee5b4a6342c42f9987d5e. Never need the full thing for builds.
+
+One piece at a time (Git-FED 2026-12-25 2:08 PM EST): no more full edits and renders. Get one part right, show proof, get his verdict, then move forward to the next part. Test, workers, and builders that skip the flow get deleted first before starting over.
+Build it all in pieces, even if it takes days, it will be right (Git-FED 2026-12-25 2:10 PM EST). Order: podcast, transcript, intros, that is all for now. Step one: upscaled black and white zoom in on a key part from the transcript. Everything else later, one step at a time, his verdict on each piece before moving forward.
+Hook zoom: the screen shakes when it is downscaled (Git-FED 2026-12-25 2:12 PM EST). Cache the upscaled zoom effect as a 3840x2160 master segment plus builder script, preset, and per-frame crop track JSON in GitHub. Never throw away the upscaled frames and show only a 1920 downscale as proof. Downscale only at final export, if at all.
