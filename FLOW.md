@@ -77,7 +77,7 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - Always finish full episodes unless told otherwise
 - Builder deletes old normalized cache and builds new daily, never uses old cache, asset cache never deleted
 - Before reset issues: volume jumps, silent gaps, repeated memes, wrong pop cards, subtitle mistakes, loud summaries. Prevent repeat.
-- All builders and workers replaced daily, delete old builders, build new daily, no old cache
+- All builders and workers replaced daily, delete new builders, build new daily, no old cache
 - Cache and everything needed goes GitHub, never Drive
 - No scatter pieces data or cache ever again, everything done downloaded used goes GitHub repo
 - Every builder mistake replace builder with one that knows what to do
@@ -101,7 +101,7 @@ GitHub only, update before and after, daily update, cache never removed, deletio
 - Live check header connected to chats, divider under header, first message directly below header no gap, fills down from header then scrolls up, one column
 - All tests deleted, cache needed then delete, rejected test builder worker trashed
 - All test items cached then deleted or deleted after use with builders workers, new flow new workers builders replace old without hesitation
-- Old workers stopped deleted replaced even mid work
+- new workers stopped deleted replaced even mid work
 - Use cache from GitHub for all videos test or not
 
 Pop up card exact look and size (Git-FED screenshots 2026-12-25 2:04 PM EST, "this is what a pop up card looks like 100%", "that size exactly"): black rounded rectangle, bright blue/cyan border, blue dot top center, small white word above, larger blue bold word below, centered text, lots of black space, left side. Measured 215x160 px in his approx 879x494 player screenshot, approx 470x350 px at x approx 40, y approx 460 in 1920x1080. Never overlap meme center, live check right, subtitles bottom center, avatar bottom right. Reference screenshots saved in media library Screenshot_2026-12-25_140212.png, Screenshot_2026-12-25_140249.png, Screenshot_2026-12-25_140244.png.
@@ -111,6 +111,8 @@ Provided avatar exact file: sway.webp from Drive 1J5jAILxqsOIjAKtk5UmG5sXCmHVRJw
 Music bed exact file: Pokemon lofi mp3 from Drive 1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4, 301,578,448 bytes. Too big for a normal GitHub repo file (100 MB limit), never compress or split silently. Exact-file GitHub home to verify is a Release asset.
 
 Music file location (Git-FED 2026-12-25 2:25 PM EST): the music lives in Google Drive https://drive.google.com/file/d/1iBFGHSWUR7Ja8O-ZNTw1kLir6XMe18L4/view?usp=sharing for Muse and side chats that need the file. For public information, the music is the GitHub Release asset on MuseAiBot/MuseAi-Video-Cache-Workflow. Side chats needing the file go to Google Drive, or download the song and keep it in system files. Half kept in system: ~/workspace/remove-silence-takeover/music/pokemon-chill-lofi-half.mp3, first half only, 3,769.730612 seconds, 150,790,313 bytes, SHA-256 b903ab9d8ade6050db36ae85b2282d149eb6233cde12dedb94f061e23e0642c9, cut from exact original 7,539.461200 seconds, 301,578,448 bytes, SHA-256 6905968bb4b9b8e52d89947a1ff12f5abb47f68bf57ee5b4a6342c42f9987d5e. Never need the full thing for builds.
+
+Music bed ready, volume cut in advance (Git-FED 2026-12-25 2:29 PM EST): volume cut by 75 percent to 25 percent, about -12 dB, prepared now so editing simply adds it with no second thought and no volume adjustment in editing. Add-as-is versions live in ~/workspace/remove-silence-takeover/music/bed-ready/: pokemon-main-bed-half-volume25.mp3 plus pokemon-main-bed-01-volume25.mp3 through pokemon-main-bed-26-volume25.mp3, index at bed-ready/INDEX.md with use, start, end, duration, size, SHA-256, and volume proof. Original, half, and pieces in music/ and music/pieces/ are source only, never add those directly. Bed-ready is super low main commentary only, silent intro, off summary, commercial, and end. Proof: source sample mean -10.0 dB max 0.0 dB, bed-ready mean -22.0 dB max -12.0 dB.
 
 One piece at a time (Git-FED 2026-12-25 2:08 PM EST): no more full edits and renders. Get one part right, show proof, get his verdict, then move forward to the next part. Test, workers, and builders that skip the flow get deleted first before starting over.
 Build it all in pieces, even if it takes days, it will be right (Git-FED 2026-12-25 2:10 PM EST). Order: podcast, transcript, intros, that is all for now. Step one: upscaled black and white zoom in on a key part from the transcript. Everything else later, one step at a time, his verdict on each piece before moving forward.
