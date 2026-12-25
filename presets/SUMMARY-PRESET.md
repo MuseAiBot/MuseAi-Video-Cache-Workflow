@@ -1,8 +1,2 @@
 # Summary Preset
-
-- After main, before commercial. Text summary, thoughts and opinions only.
-- Black/gold card, title, 3 takeaways, opinion box, builder `tools/make_summary.py`.
-- No grade, score, letter, percentage, stamp. No fact-check grade.
-- Music off, never through summary. Fades in and out.
-- Text checked against transcript before lock, no literal text errors, no contradictory stats.
-- Preview: `summary/summary-preview.jpg`
+AI SUMMARY card like Git-FED videos: black, thin gold border, AI SUMMARY gold top center, white bold title, 3 short white lines center, gold stats True statements False statements Trustworthy, thought box bottom-left, Muse AI bottom center, avatar bottom-left, grade stamp top-right when counted. Raw Streamlabs summary audio over card. Never invent stats.
