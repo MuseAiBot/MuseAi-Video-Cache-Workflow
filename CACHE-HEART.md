@@ -35,3 +35,4 @@ If a piece is reused to build faster next time, it is cache. When unsure, treat 
 - [3-piece workflow](WORKFLOW.md)
 - [Universal needed list](UNIVERSAL-NEEDED-LIST.md)
 - [Remove list, held](REMOVE-LIST.md)
+- [Build readiness checklist](BUILD-READINESS.md)

@@ -6,7 +6,7 @@ Cache is never on this list. Cache never removed.
 Repository: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 
 ## Held, awaiting approval
-- None approved. Nothing deleted in the latest daily update.
+- None approved. Nothing deleted in the latest daily update. Candidates below stay held until Git-FED approves each by name.
 
 ## Candidates to review, non-cache only
 - `RESTART-LIST.md` — restart planning from before this repository existed. The repository now exists and is the one place, so the restart decision sections are stale. Keep or remove is Git-FED's call; the needed-pieces sections may still be useful reference.

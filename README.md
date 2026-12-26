@@ -24,6 +24,7 @@ Cache is the heart and body of this repository. See [Cache heart](CACHE-HEART.md
 
 ## Start here
 - [Cache heart](CACHE-HEART.md)
+- [Build readiness checklist](BUILD-READINESS.md)
 - [Flow](FLOW.md)
 - [3-piece workflow](WORKFLOW.md)
 - [Normalized segment cache](cache/INDEX.md)
