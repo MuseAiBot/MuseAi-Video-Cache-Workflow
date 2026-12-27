@@ -30,6 +30,7 @@ Repository: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 
 ## Start here
 - [Cache heart](CACHE-HEART.md)
+- [Piece proof record](PIECE-PROOF.md)
 - [Flow](FLOW.md)
 - [Normalized segment cache](cache/INDEX.md)
 - [Remove list, held](REMOVE-LIST.md)

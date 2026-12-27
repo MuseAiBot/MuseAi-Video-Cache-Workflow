@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Daily update: added PIECE-PROOF.md, one proof record per piece covering cache reused and indexed, layout positions, sound levels with numbers, and the verdict gate; README, CACHE-HEART, and BUILD-READINESS link it. Nothing deleted, cache untouched, remove candidates still held.
 - Daily update: added BUILD-READINESS.md, a cache-first checklist for piece gate, sound proof, and cache indexing before any build is called ready; README and CACHE-HEART link it. Nothing deleted, cache untouched.
 - Daily update: added CACHE-HEART.md, cache is the heart and body of the repository, cache never removed.
 - Daily update: added REMOVE-LIST.md, deletions held until Git-FED approves by name, nothing deleted.
