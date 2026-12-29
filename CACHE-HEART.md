@@ -37,3 +37,4 @@ If a piece is reused to build faster next time, it is cache. When unsure, treat 
 - [Remove list, held](REMOVE-LIST.md)
 - [Build readiness checklist](BUILD-READINESS.md)
 - [Piece proof record](PIECE-PROOF.md)
+- [Cache reuse log](CACHE-REUSE-LOG.md)

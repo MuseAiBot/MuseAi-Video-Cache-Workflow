@@ -24,6 +24,7 @@ Repository: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 
 ## Cache indexing after a build
 - Index every new normalized segment in [cache/INDEX.md](cache/INDEX.md) so the next build reuses it instead of rendering again.
+- Log the build in [CACHE-REUSE-LOG.md](CACHE-REUSE-LOG.md): cache reused, cache missed and why, new cache saved. A miss adds cache, it never removes cache.
 - Name any unneeded non-cache on [REMOVE-LIST.md](REMOVE-LIST.md). Held means not deleted; delete only with Git-FED approval by name.
 - Add and edit more than delete, every daily update. Cache never removed.
 - No dates at the top of files or lists.
@@ -31,6 +32,7 @@ Repository: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 ## Start here
 - [Cache heart](CACHE-HEART.md)
 - [Piece proof record](PIECE-PROOF.md)
+- [Cache reuse log](CACHE-REUSE-LOG.md)
 - [Flow](FLOW.md)
 - [Normalized segment cache](cache/INDEX.md)
 - [Remove list, held](REMOVE-LIST.md)
