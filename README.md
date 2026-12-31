@@ -27,6 +27,7 @@ Cache is the heart and body of this repository. See [Cache heart](CACHE-HEART.md
 - [Build readiness checklist](BUILD-READINESS.md)
 - [Piece proof record](PIECE-PROOF.md)
 - [Cache reuse log](CACHE-REUSE-LOG.md)
+- [Lane proof](LANE-PROOF.md)
 - [Flow](FLOW.md)
 - [3-piece workflow](WORKFLOW.md)
 - [Normalized segment cache](cache/INDEX.md)

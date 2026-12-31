@@ -33,6 +33,7 @@ Repository: https://github.com/MuseAiBot/MuseAi-Video-Cache-Workflow
 - [Cache heart](CACHE-HEART.md)
 - [Piece proof record](PIECE-PROOF.md)
 - [Cache reuse log](CACHE-REUSE-LOG.md)
+- [Lane proof](LANE-PROOF.md)
 - [Flow](FLOW.md)
 - [Normalized segment cache](cache/INDEX.md)
 - [Remove list, held](REMOVE-LIST.md)
