@@ -39,3 +39,5 @@ If a piece is reused to build faster next time, it is cache. When unsure, treat 
 - [Piece proof record](PIECE-PROOF.md)
 - [Cache reuse log](CACHE-REUSE-LOG.md)
 - [Lane proof](LANE-PROOF.md)
+- [Draft checklist](DRAFT-CHECKLIST.md)
+

@@ -28,6 +28,7 @@ Cache is the heart and body of this repository. See [Cache heart](CACHE-HEART.md
 - [Piece proof record](PIECE-PROOF.md)
 - [Cache reuse log](CACHE-REUSE-LOG.md)
 - [Lane proof](LANE-PROOF.md)
+- [Draft checklist](DRAFT-CHECKLIST.md)
 - [Flow](FLOW.md)
 - [3-piece workflow](WORKFLOW.md)
 - [Normalized segment cache](cache/INDEX.md)
@@ -36,3 +37,4 @@ Cache is the heart and body of this repository. See [Cache heart](CACHE-HEART.md
 - [Restart list](RESTART-LIST.md)
 - [Remove list, held](REMOVE-LIST.md)
 - [Receipt](RECEIPT.md)
+
